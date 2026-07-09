@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPS Arena</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="game-wrapper">
+      <main class="game-board">
+        <header>
+          <h1>RPS Arena</h1>
+        </header>
+
+        <div class="matchup-section">
+          <div class="player-card">
+            <h3>You</h3>
+            <p class="score" id="playerScore">0</p>
+          </div>
+          <div class="vs-badge">VS</div>
+          <div class="player-card">
+            <h3>CPU</h3>
+            <p class="score" id="cpuScore">0</p>
+          </div>
+        </div>
+
+        <div class="controls-section">
+          <h2>Choose Your Move!</h2>
+          <div class="buttons-container">
+            <button class="choice-btn" id="btn-rock">
+              <span class="emoji">✊</span>
+              <span>Rock</span>
+            </button>
+            <button class="choice-btn" id="btn-paper">
+              <span class="emoji">✋</span>
+              <span>Paper</span>
+            </button>
+            <button class="choice-btn" id="btn-scissors">
+              <span class="emoji">✌️</span>
+              <span>Scissors</span>
+            </button>
+          </div>
+          <p class="status-text" id="gameStatus">Waiting for your move...</p>
+        </div>
+      </main>
+
+      <div class="modal-overlay" id="resultModal">
+        <div class="modal-content">
+          <h2 class="result-title" id="resultTitle">YOU WIN!</h2>
+
+          <div class="result-details">
+            <div class="result-col">
+              <span>Your Choice:</span>
+              <div
+                class="choice-display player-choice"
+                id="displayPlayer"
+              ></div>
+            </div>
+            <div class="result-col">
+              <span>CPU Choice:</span>
+              <div class="choice-display cpu-choice" id="displayCpu"></div>
+            </div>
+          </div>
+
+          <p class="result-message" id="resultMessage">Rock beats Scissors!</p>
+
+          <div class="modal-actions">
+            <button class="action-btn primary" id="playAgainBtn">
+              PLAY AGAIN
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
