@@ -7,8 +7,10 @@ let resultMessage = document.querySelector("#resultMessage");
 let playAgainBtn = document.querySelector("#playAgainBtn");
 let playerScore = document.querySelector("#playerScore");
 let cpuScore = document.querySelector("#cpuScore");
-let cpuCount = 0;
-let playerCount = 0;
+let cpuCount = localStorage.getItem("ComputerScore") || 0;
+let playerCount = localStorage.getItem("PlayerScore") || 0;
+cpuScore.textContent = cpuCount;
+playerScore.textContent = playerCount;
 playAgainBtn.addEventListener("click", function () {
   resultModal.classList.remove("show");
 });
@@ -43,14 +45,18 @@ choice.forEach(function (move) {
     ) {
       result.textContent = "Computer Won";
       resultMessage.textContent = `${displayCpu.textContent} beats ${displayPlayer.textContent}`;
-      cpuScore.textContent = ++cpuCount;
+      ++cpuCount;
+      cpuScore.textContent = cpuCount;
+      localStorage.setItem("ComputerScore", cpuCount);
     } else if (displayPlayer.textContent === displayCpu.textContent) {
       result.textContent = "Tie";
       resultMessage.textContent = `${displayCpu.textContent} and ${displayPlayer.textContent} are same.`;
     } else {
       result.textContent = "You Won";
       resultMessage.textContent = `${displayPlayer.textContent} beats ${displayCpu.textContent}`;
-      playerScore.textContent = ++playerCount;
+      ++playerCount;
+      playerScore.textContent = playerCount;
+      localStorage.setItem("PlayerScore", playerCount);
     }
   });
 });
